@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+    ds-bot-ai:
+        build: .
+        container_name: ds-bot-ai
+        restart: always
+        volumes:
+            - ./db.db:/opt/app/db.db
+        env_file:
+            - .env
+        environment:
+            - NODE_ENV=production
+        command: >
+            sh -c "
+                npm run migrate:deploy
+                npm run generate
+                npm run slashcommands:register
+                npm run prod
+            " 

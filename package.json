@@ -1,0 +1,33 @@
+{
+  "name": "discord-ai-helper",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "prisma": {
+    "schema": "./prisma/schema"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "prod": "node dist/index.js",
+    "generate": "npx prisma generate --schema ./prisma/schema",
+    "migrate:dev": "npx prisma migrate dev --schema ./prisma/schema",
+    "migrate:deploy": "npx prisma migrate deploy --schema ./prisma/schema",
+    "reset": "npx prisma migrate reset --force --schema ./prisma/schema",
+    "slashcommands:register": "node dist/bot/register-commands.js"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "^1.3.2",
+    "@langchain/openai": "^1.4.7",
+    "@prisma/client": "^6.19.3",
+    "discord.js": "^14.26.4",
+    "dotenv": "^17.4.2",
+    "exa-js": "^2.13.0",
+    "prisma": "6.19.0",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3"
+  },
+  "private": true
+}
